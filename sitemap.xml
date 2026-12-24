@@ -6,12 +6,12 @@
 
     <!-- Homepage -->
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/</loc>
+        <loc>https://digicreature.pages.dev/</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.00</priority>
         <image:image>
-            <image:loc>https://digicreaturetechnologies.moneymindtool.com/assets/og-image.png</image:loc>
+            <image:loc>https://digicreature.pages.dev/assets/og-image.png</image:loc>
             <image:title>Digicreature Technologies — SEO, E-commerce &amp; Web Growth Agency</image:title>
             <image:caption>Growth-focused websites, e-commerce stores, and SEO campaigns for ambitious brands.</image:caption>
         </image:image>
@@ -19,7 +19,7 @@
 
     <!-- Blog hub -->
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/blog/</loc>
+        <loc>https://digicreature.pages.dev/blog/</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.90</priority>
@@ -27,19 +27,19 @@
 
     <!-- Pillar posts -->
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/blog/ecommerce-website-cost-india.html</loc>
+        <loc>https://digicreature.pages.dev/blog/ecommerce-website-cost-india</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.85</priority>
     </url>
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/blog/seo-checklist-small-business-india.html</loc>
+        <loc>https://digicreature.pages.dev/blog/seo-checklist-small-business-india</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.85</priority>
     </url>
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/blog/shopify-vs-woocommerce-india.html</loc>
+        <loc>https://digicreature.pages.dev/blog/shopify-vs-woocommerce-india</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.85</priority>
@@ -47,31 +47,31 @@
 
     <!-- Policies -->
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/privacy.html</loc>
+        <loc>https://digicreature.pages.dev/privacy</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.40</priority>
     </url>
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/terms.html</loc>
+        <loc>https://digicreature.pages.dev/terms</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.40</priority>
     </url>
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/cookie-policy.html</loc>
+        <loc>https://digicreature.pages.dev/cookie-policy</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.30</priority>
     </url>
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/refund-policy.html</loc>
+        <loc>https://digicreature.pages.dev/refund-policy</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.30</priority>
     </url>
     <url>
-        <loc>https://digicreaturetechnologies.moneymindtool.com/disclaimer.html</loc>
+        <loc>https://digicreature.pages.dev/disclaimer</loc>
         <lastmod>2026-08-23</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.30</priority>
