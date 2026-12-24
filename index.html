@@ -669,7 +669,7 @@
 
         .nav-phone:hover {
             background: var(--green);
-            color: var(--paper);
+            color: var(--ink);
             transform: translate(-2px, -2px);
             box-shadow: 3px 3px 0 0 var(--ink);
         }
@@ -698,6 +698,23 @@
             transform: translate(-2px, -2px);
             box-shadow: 6px 6px 0 0 var(--red);
         }
+
+        .nav-toggle {
+            display: none;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            background: var(--paper);
+            color: var(--ink);
+            border: var(--border-thin);
+            cursor: pointer;
+        }
+
+        .nav-toggle svg { width: 20px; height: 20px; }
+        .nav-toggle .icon-close,
+        .nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+        .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+        .nav-toggle[aria-expanded="true"] { background: var(--bg-block); }
 
         /* Hero — toned down */
         .hero {
@@ -749,6 +766,7 @@
             background: var(--green);
             border: 1px solid var(--ink);
             border-radius: 50%;
+            flex-shrink: 0;
             animation: blinkDot 1.2s ease-in-out infinite;
         }
 
@@ -918,7 +936,7 @@
             display: flex;
             align-items: baseline;
             gap: 0.6rem;
-            margin: 1.4rem 0 0.25rem;
+            margin: 1.4rem 0 1.25rem;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.82rem;
             text-transform: uppercase;
@@ -931,7 +949,7 @@
             display: inline-block;
             height: 1.5em;
             overflow: hidden;
-            min-width: 17ch;
+            transition: width 0.4s ease;
         }
 
         .ai-rotator-item {
@@ -943,6 +961,7 @@
             letter-spacing: -0.01em;
             color: var(--ink);
             white-space: nowrap;
+            width: max-content;
         }
 
         .ai-rotator-track {
@@ -1084,6 +1103,8 @@
             padding: 0.2rem 0.5rem;
             font-family: 'Archivo Black', sans-serif;
             font-size: 0.85rem;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .cta-button {
@@ -1206,7 +1227,6 @@
             color: var(--ink-muted);
             padding: 0.4rem 0.85rem;
             border: 2px dashed var(--ink-muted);
-            opacity: 0.7;
         }
 
         /* Metrics */
@@ -1339,8 +1359,8 @@
         .service-card:nth-child(3) { grid-column: span 5; background: var(--pink); }
         .service-card:nth-child(4) { grid-column: span 7; background: var(--bg-block-soft); flex-direction: row; gap: 2rem; }
 
-        .service-card:nth-child(4) > .service-card-left { flex: 1; min-width: 0; }
-        .service-card:nth-child(4) > .service-card-right { flex: 1; min-width: 0; }
+        .service-card:nth-child(4) > .service-card-left { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .service-card:nth-child(4) > .service-card-right { flex: 1; min-width: 0; align-content: start; }
 
         .service-tag {
             display: inline-block;
@@ -1357,7 +1377,7 @@
         }
 
         .service-card:nth-child(2) .service-tag { background: var(--blue); color: var(--paper); }
-        .service-card:nth-child(4) .service-tag { background: var(--green); color: var(--paper); }
+        .service-card:nth-child(4) .service-tag { background: var(--green); color: var(--ink); }
 
         .service-icon-big {
             font-family: 'Archivo Black', sans-serif;
@@ -1369,7 +1389,7 @@
 
         .service-title {
             font-family: 'Archivo Black', sans-serif;
-            font-size: 2rem;
+            font-size: clamp(1.3rem, 6vw, 2rem);
             line-height: 1;
             text-transform: uppercase;
             letter-spacing: -0.02em;
@@ -1491,7 +1511,7 @@
             right: 0.75rem;
             z-index: 2;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.62rem;
+            font-size: 0.72rem;
             font-weight: 500;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -1501,7 +1521,7 @@
             color: var(--ink);
         }
 
-        .work-status.live { background: var(--green); color: var(--paper); }
+        .work-status.live { background: var(--green); color: var(--ink); }
         .work-status.building { background: var(--bg-block); color: var(--ink); }
 
         .work-title a {
@@ -1588,7 +1608,7 @@
         }
 
         .about .section-eyebrow { background: var(--bg-block); color: var(--ink); }
-        .about .section-title { color: var(--bg); }
+        .about .section-title { color: var(--bg); margin-bottom: 1.5rem; }
 
         .about-grid {
             display: grid;
@@ -2320,16 +2340,17 @@
         .float-actions {
             position: fixed;
             bottom: 1.25rem;
-            right: 1.25rem;
+            right: 0.9rem;
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: 0.6rem;
             z-index: 999;
         }
 
         .float-btn {
-            width: 56px;
-            height: 56px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             background: var(--green);
             color: var(--paper);
@@ -2500,12 +2521,39 @@
             .work-grid, .metrics-grid, .process-grid, .testimonials-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+            .process-grid > :last-child:nth-child(odd),
+            .testimonials-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
             .metric-card:nth-child(2) { border-right: 0; }
             .metric-card:nth-child(1), .metric-card:nth-child(2) {
                 border-bottom: var(--border-thin);
             }
-            .nav-links { display: none; }
             .nav-phone .label-text { display: none; }
+            /* The header already has a call button at this width */
+            .float-btn.call { display: none; }
+            .nav-toggle { display: grid; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: var(--bg);
+                border-top: var(--border-thin);
+                border-bottom: var(--border);
+                max-height: calc(100vh - 100%);
+                overflow-y: auto;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a {
+                padding: 0.9rem 1.5rem;
+                font-size: 1.05rem;
+                border: 0;
+                border-bottom: 1px solid rgba(10, 10, 10, 0.15);
+            }
+            .nav-links a:last-child { border-bottom: 0; }
+            .nav-links a:hover { transform: none; box-shadow: none; }
         }
 
         @media (max-width: 640px) {
@@ -2513,25 +2561,32 @@
             .services, .work, .about, .process, .testimonials, .faq, .contact {
                 padding: 4rem 1.25rem;
             }
-            .metrics-grid, .work-grid, .process-grid, .testimonials-grid { grid-template-columns: minmax(0, 1fr); }
-            .metric-card { border-right: 0; border-bottom: var(--border-thin); }
-            .metric-card:last-child { border-bottom: 0; }
+            .work-grid, .process-grid, .testimonials-grid { grid-template-columns: minmax(0, 1fr); }
+            .metric-card { padding: 1.75rem 1.25rem; }
             .form-group { grid-template-columns: minmax(0, 1fr); }
             .footer-top { grid-template-columns: minmax(0, 1fr); }
             .footer-bottom { justify-content: center; text-align: center; }
             .nav-logo span:not(.brand-mark) { display: none; }
             .nav-logo .brand-mark { display: grid; }
             .float-actions { bottom: 1rem; right: 1rem; }
-            .float-btn { width: 52px; height: 52px; }
+            .footer { padding-bottom: 8.5rem; }
             .references-note { flex-direction: column; align-items: flex-start; }
+            .contact-direct a { font-size: 0.82rem; }
+            .nav-cta { white-space: nowrap; }
+        }
+
+        @media (max-width: 360px) {
+            .nav { padding-inline: 1rem; }
+            .nav-content, .nav-right { gap: 0.4rem; }
+            .nav-cta { padding: 0.7rem 0.75rem; font-size: 0.75rem; }
         }
 
         /* =========================
            CHATBOT
            ========================= */
         .chat-launcher {
-            width: 64px;
-            height: 64px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: var(--bg-block);
             color: var(--ink);
@@ -2845,7 +2900,6 @@
                 max-width: none;
                 height: calc(100vh - 7.5rem);
             }
-            .chat-launcher { width: 56px; height: 56px; font-size: 1.4rem; }
         }
     </style>
 </head>
@@ -2869,7 +2923,7 @@
                 <span class="brand-mark">D</span>
                 <span class="brand-name">Digicreature<span class="brand-suffix"> Technologies</span></span>
             </a>
-            <nav class="nav-links" aria-label="Main navigation">
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
                 <a href="#services">Services</a>
                 <a href="#work">Work</a>
                 <a href="blog/">Blog</a>
@@ -2879,11 +2933,14 @@
             </nav>
             <div class="nav-right">
                 <!-- Replace tel: with real number -->
-                <a href="tel:+919600358019" class="nav-phone">
+                <a href="tel:+919600358019" class="nav-phone" aria-label="Call +91 96003 58019">
                     <span class="icon">☎</span>
                     <span class="label-text">+91 96003 58019</span>
                 </a>
                 <a href="#contact" class="nav-cta">Get Quote →</a>
+                <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path class="icon-open" d="M1 4h18M1 10h18M1 16h18"/><path class="icon-close" d="M3 3l14 14M17 3L3 17"/></svg>
+                </button>
             </div>
         </div>
     </header>
@@ -3361,7 +3418,7 @@
                             <span>💬</span> WhatsApp +91 96003 58019
                         </a>
                         <a href="tel:+919600358019"><span>☎</span> Call +91 96003 58019</a>
-                        <a href="mailto:digicreaturetechnologies@gmail.com"><span>✉</span> digicreaturetechnologies@gmail.com</a>
+                        <a href="mailto:digicreaturetechnologies@gmail.com"><span>✉</span> digicreaturetechnologies@<wbr>gmail.com</a>
                     </div>
                 </div>
 
@@ -3469,7 +3526,7 @@
                     <h4>// Reach us</h4>
                     <ul>
                         <li><a href="tel:+919600358019">+91 96003 58019</a></li>
-                        <li><a href="mailto:digicreaturetechnologies@gmail.com">digicreaturetechnologies@gmail.com</a></li>
+                        <li><a href="mailto:digicreaturetechnologies@gmail.com">digicreaturetechnologies@<wbr>gmail.com</a></li>
                         <li><a href="https://wa.me/919600358019?text=Hey%20!%20I%20wanna%20discuss" target="_blank" rel="noopener">WhatsApp</a></li>
                     </ul>
                 </div>
@@ -3684,9 +3741,13 @@
 
             let i = 0;
             const step = () => items[0].getBoundingClientRect().height;
+            // Keep the caret right after the current phrase
+            const fit = () => { track.parentElement.style.width = items[i % items.length].offsetWidth + 'px'; };
+            (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
             setInterval(() => {
                 i++;
                 track.style.transform = `translateY(-${i * step()}px)`;
+                fit();
                 if (i === items.length) {
                     setTimeout(() => {
                         track.style.transition = 'none';
@@ -4138,6 +4199,23 @@
             typing.remove();
             runStep(result.success ? 'done' : 'error');
         }
+
+        /* Mobile menu */
+        (function () {
+            const toggle = document.getElementById('navToggle');
+            const links = document.getElementById('navLinks');
+            if (!toggle || !links) return;
+            const setOpen = (open) => {
+                links.classList.toggle('open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+            };
+            toggle.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+            links.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+            document.addEventListener('click', (e) => { if (!e.target.closest('.nav')) setOpen(false); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && links.classList.contains('open')) { setOpen(false); toggle.focus(); }
+            });
+        })();
     </script>
 </body>
 </html>

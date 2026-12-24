@@ -114,7 +114,7 @@
             --border-thin: 2px solid var(--ink);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
         body {
             font-family: 'Space Grotesk', system-ui, sans-serif;
             font-size: 18px;
@@ -286,7 +286,7 @@
             margin: 1.75rem 0;
             font-weight: 500;
         }
-        .callout strong {
+        .callout > strong:first-child {
             display: block;
             font-family: 'Archivo Black', sans-serif;
             text-transform: uppercase;
@@ -355,6 +355,15 @@
             letter-spacing: 0.08em;
         }
         footer a { color: var(--bg-block); text-decoration: none; margin-right: 1rem; }
+
+        /* Phones: one-row header, no sideways scroll from long links */
+        .brand-mark { flex-shrink: 0; }
+        .nav-back { white-space: nowrap; padding: 0.5rem 0; }
+        main a, article a { overflow-wrap: anywhere; }
+        footer a { display: inline-block; padding: 0.25rem 0; }
+        @media (max-width: 640px) {
+            .nav-logo span:last-child { display: none; }
+        }
     </style>
 </head>
 <body>

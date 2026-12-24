@@ -242,7 +242,7 @@
             font-weight: 500;
         }
         .callout.violet { background: var(--paper); box-shadow: 4px 4px 0 0 var(--violet); }
-        .callout strong { display: block; font-family: 'Archivo Black', sans-serif; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.35rem; letter-spacing: 0.02em; }
+        .callout > strong:first-child { display: block; font-family: 'Archivo Black', sans-serif; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.35rem; letter-spacing: 0.02em; }
 
         table {
             width: 100%;
@@ -345,6 +345,20 @@
             letter-spacing: 0.08em;
         }
         footer a { color: var(--bg-block); text-decoration: none; margin-right: 1rem; }
+
+        /* Phones: one-row header, no sideways scroll from long links */
+        .brand-mark { flex-shrink: 0; }
+        .nav-back { white-space: nowrap; padding: 0.5rem 0; }
+        main a, article a { overflow-wrap: anywhere; }
+        footer a { display: inline-block; padding: 0.25rem 0; }
+        @media (max-width: 640px) {
+            .nav-logo span:last-child { display: none; }
+        }
+        /* Room for the table's hard shadow, which overflow would clip */
+        .scroll-wrap { padding: 0 6px 6px 0; }
+        @media (max-width: 640px) {
+            .scroll-wrap table { min-width: 520px; }
+        }
     </style>
 </head>
 <body>

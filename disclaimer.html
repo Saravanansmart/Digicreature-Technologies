@@ -225,6 +225,15 @@
         }
         footer a { color: var(--bg-block); text-decoration: none; margin-right: 1rem; }
         footer a:hover { color: var(--paper); }
+
+        /* Phones: one-row header, no sideways scroll from long links */
+        .brand-mark { flex-shrink: 0; }
+        .nav-back { white-space: nowrap; padding: 0.5rem 0; }
+        main a, article a { overflow-wrap: anywhere; }
+        footer a { display: inline-block; padding: 0.25rem 0; }
+        @media (max-width: 640px) {
+            .nav-logo span:last-child { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -244,7 +253,7 @@
         <div class="updated">Effective: 22 April 2026 · Last updated: 15 June 2026</div>
 
         <p class="intro">
-            The information published on <a href="https://digicreaturetechnologies.moneymindtool.com/">digicreaturetechnologies.moneymindtool.com</a> is provided for general informational purposes only. By using this website, you agree to the terms of this Disclaimer. If you disagree with any part, please discontinue use.
+            The information published on <a href="https://digicreaturetechnologies.moneymindtool.com/">digicreaturetechnologies.<wbr>moneymindtool.com</a> is provided for general informational purposes only. By using this website, you agree to the terms of this Disclaimer. If you disagree with any part, please discontinue use.
         </p>
 
         <h2>1. No professional advice</h2>
