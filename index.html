@@ -258,6 +258,23 @@
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
+                        "name": "Business Website",
+                        "description": "Custom-designed, phone-friendly website with enquiry form, WhatsApp button and basic SEO. Domain and hosting charges are extra.",
+                        "serviceType": "Web development",
+                        "provider": {
+                            "@id": "https://digicreature.pages.dev/#organization"
+                        }
+                    },
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": "49000",
+                        "priceCurrency": "INR"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
                         "name": "Custom Software",
                         "description": "CRMs, lead tracking and internal tools built around how your team already works.",
                         "serviceType": "Software development",
@@ -292,8 +309,8 @@
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Websites & Online Stores",
-                        "description": "Business websites and Shopify or WooCommerce stores, with payments, shipping and stock set up.",
+                        "name": "Online Stores",
+                        "description": "Shopify or WooCommerce stores, with products, payments, shipping and stock set up.",
                         "serviceType": "Web development",
                         "provider": {
                             "@id": "https://digicreature.pages.dev/#organization"
@@ -418,7 +435,7 @@
                 "name": "How much will this cost?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "SEO and content starts at ₹25,000 a month, online stores at ₹89,000 and custom software at ₹1,49,000. Smaller projects start at ₹49,000. You get an itemised quote before we start, and that's the price you pay."
+                    "text": "A business website starts at ₹49,000, online stores at ₹89,000, custom software at ₹1,49,000 and SEO at ₹25,000 a month. Domain and server (hosting) charges are extra. You get an itemised quote before we start."
                 }
             },
             {
@@ -1220,13 +1237,23 @@
             box-shadow: 12px 12px 0 0 var(--ink);
         }
 
-        .service-card:nth-child(1) { grid-column: span 7; background: var(--lilac); }
-        .service-card:nth-child(2) { grid-column: span 5; }
-        .service-card:nth-child(3) { grid-column: span 5; background: var(--pink); }
-        .service-card:nth-child(4) { grid-column: span 7; background: var(--bg-block-soft); flex-direction: row; gap: 2rem; }
+        .service-card.is-website { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; background: var(--bg-block); }
+        .is-website .service-title { font-size: clamp(1.6rem, 4.5vw, 3rem); }
+        .is-website .service-description { max-width: 56ch; }
+        .is-website .service-card-left { display: flex; flex-direction: column; }
+        .is-website .service-price { background: var(--paper); font-size: 0.9rem; margin-bottom: 0; }
+        .is-website .service-price strong { font-size: 1.5rem; }
+        .service-subhead { font-size: 1rem; font-weight: 700; margin-bottom: 0.7rem; }
+        .service-extras { margin-top: 1.4rem; padding: 1rem 1.15rem; background: var(--paper); border: var(--border-thin); font-size: 0.95rem; font-weight: 500; }
+        .service-extras p + p { margin-top: 0.45rem; }
 
-        .service-card:nth-child(4) > .service-card-left { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-        .service-card:nth-child(4) > .service-card-right { flex: 1; min-width: 0; align-content: start; }
+        .service-card:nth-child(2) { grid-column: span 7; background: var(--lilac); }
+        .service-card:nth-child(3) { grid-column: span 5; }
+        .service-card:nth-child(4) { grid-column: span 5; background: var(--pink); }
+        .service-card:nth-child(5) { grid-column: span 7; background: var(--bg-block-soft); flex-direction: row; gap: 2rem; }
+
+        .service-card:nth-child(5) > .service-card-left { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .service-card:nth-child(5) > .service-card-right { flex: 1; min-width: 0; align-content: start; }
 
         .service-tag {
             display: inline-block;
@@ -1242,8 +1269,8 @@
             align-self: flex-start;
         }
 
-        .service-card:nth-child(2) .service-tag { background: var(--blue); color: var(--paper); }
-        .service-card:nth-child(4) .service-tag { background: var(--green); color: var(--ink); }
+        .service-card:nth-child(3) .service-tag { background: var(--blue); color: var(--paper); }
+        .service-card:nth-child(5) .service-tag { background: var(--green); color: var(--ink); }
 
         .service-icon-big {
             font-family: 'Archivo Black', sans-serif;
@@ -2358,10 +2385,11 @@
             .footer-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
             .services-grid { grid-template-columns: minmax(0, 1fr); }
             .service-card { padding: 1.5rem; }
-            .service-card:nth-child(1), .service-card:nth-child(2), .service-card:nth-child(3), .service-card:nth-child(4) {
+            .service-card.is-website { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+            .service-card:nth-child(2), .service-card:nth-child(3), .service-card:nth-child(4), .service-card:nth-child(5) {
                 grid-column: span 1;
             }
-            .service-card:nth-child(4) { flex-direction: column; gap: 1rem; }
+            .service-card:nth-child(5) { flex-direction: column; gap: 1rem; }
             .work-grid, .metrics-grid, .process-grid, .testimonials-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -2886,11 +2914,34 @@
                         <span class="section-eyebrow">What we build</span>
                         <h2 class="section-title fade-in">What we can<br>do for you.</h2>
                     </div>
-                    <p class="section-sub fade-in">Four things we do well. If you need something else, we'll say so and point you to someone better.</p>
+                    <p class="section-sub fade-in">Five things we do well. If you need something else, we'll say so and point you to someone better.</p>
                 </div>
                 <div class="services-grid">
+                    <article class="service-card is-website fade-in">
+                        <div class="service-card-left">
+                            <span class="service-tag">01 / Website</span>
+                            <h3 class="service-title">Your shop closes at night. Your website doesn't.</h3>
+                            <p class="service-description">People look you up before they call. Give them a proper website that says what you do, where you are and how to reach you, and looks good on the phone in their hand.</p>
+                            <div class="service-price">From <strong>₹49,000</strong> one-time</div>
+                        </div>
+                        <div>
+                            <h4 class="service-subhead">What you get</h4>
+                            <ul class="service-features">
+                                <li>A design made for your business</li>
+                                <li>Works on phones, tablets and computers</li>
+                                <li>Enquiry form, call and WhatsApp buttons</li>
+                                <li>Basic SEO so Google can find you</li>
+                                <li>All the code and logins, handed to you</li>
+                            </ul>
+                            <div class="service-extras">
+                                <p><strong>Not included:</strong> domain name and server (hosting) charges. These are billed separately and renew with the provider.</p>
+                                <p>We'll tell you what they cost before you pay for anything.</p>
+                            </div>
+                        </div>
+                    </article>
+
                     <article class="service-card fade-in">
-                        <span class="service-tag">01 / Software</span>
+                        <span class="service-tag">02 / Software</span>
                         <span class="service-icon-big"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18"/><path d="M9 12.500l-2 2 2 2M15 12.500l2 2-2 2"/></svg></span>
                         <h3 class="service-title">Custom Software</h3>
                         <p class="service-description">If your team is running the business on spreadsheets and WhatsApp groups, we can build something better. We start with how you work today, then build the tool around that.</p>
@@ -2905,7 +2956,7 @@
                     </article>
 
                     <article class="service-card fade-in">
-                        <span class="service-tag">02 / SEO</span>
+                        <span class="service-tag">03 / SEO</span>
                         <span class="service-icon-big"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg></span>
                         <h3 class="service-title">SEO &amp; Content</h3>
                         <p class="service-description">We fix what's holding your site back, write pages people want to read, and send a plain-English report every month. It takes months, not days, and we'll tell you that upfront.</p>
@@ -2919,14 +2970,14 @@
                     </article>
 
                     <article class="service-card fade-in">
-                        <span class="service-tag">03 / Web</span>
+                        <span class="service-tag">04 / Stores</span>
                         <span class="service-icon-big"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg></span>
-                        <h3 class="service-title">Websites &amp; Online Stores</h3>
-                        <p class="service-description">Sites that load quickly, look right on a phone and are easy to update yourself. For stores, we set up payments, shipping and stock so you can start taking orders.</p>
-                        <div class="service-price">Stores from <strong>₹89,000</strong></div>
+                        <h3 class="service-title">Online Stores</h3>
+                        <p class="service-description">Sell online without the headache. We set up your products, payments, shipping and stock, so you can start taking orders.</p>
+                        <div class="service-price">From <strong>₹89,000</strong></div>
                         <ul class="service-features">
                             <li>Shopify and WooCommerce stores</li>
-                            <li>Business and brochure websites</li>
+                            <li>Works properly on phones</li>
                             <li>Payment gateway setup</li>
                             <li>Stock and order management</li>
                             <li>Basic SEO included</li>
@@ -2935,7 +2986,7 @@
 
                     <article class="service-card fade-in">
                         <div class="service-card-left">
-                            <span class="service-tag">04 / Data</span>
+                            <span class="service-tag">05 / Data</span>
                             <span class="service-icon-big"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9.500h18M3 14.500h18M9 4v16"/></svg></span>
                             <h3 class="service-title">Data Collection &amp; Cleanup</h3>
                             <p class="service-description">Need information that's scattered across public websites and PDFs? We collect it, clean it up and put it somewhere you can use it.</p>
@@ -3186,7 +3237,7 @@
                     <div class="faq-list">
                         <details class="faq-item fade-in">
                             <summary>How much will this cost?<span class="faq-toggle" aria-hidden="true">+</span></summary>
-                            <div class="faq-body">SEO and content starts at ₹25,000 a month, online stores at ₹89,000 and custom software at ₹1,49,000. Smaller projects start at ₹49,000. You get an itemised quote before we start, and that's the price you pay.</div>
+                            <div class="faq-body">A business website starts at ₹49,000, online stores at ₹89,000, custom software at ₹1,49,000 and SEO at ₹25,000 a month. Domain and server (hosting) charges are extra. You get an itemised quote before we start.</div>
                         </details>
                         <details class="faq-item fade-in">
                             <summary>How long will it take?<span class="faq-toggle" aria-hidden="true">+</span></summary>
@@ -3734,7 +3785,8 @@
             start: {
                 bot: "Hi, I'm Digi, an automated assistant, so I can answer the basics and pass your details to the team. What do you need help with?",
                 options: [
-                    { label: "A website or online store", next: 'website' },
+                    { label: "A website", next: 'website' },
+                    { label: "An online store", next: 'store' },
                     { label: "SEO and content", next: 'seo' },
                     { label: "Custom software", next: 'software' },
                     { label: "Collecting or cleaning data", next: 'data' },
@@ -3742,7 +3794,15 @@
                 ]
             },
             website: {
-                bot: "We build business websites and online stores on Shopify, WooCommerce or custom code. Stores start at ₹89,000, including payments, shipping and stock setup.\n\nWant us to look at your project?",
+                bot: "A business website starts at ₹49,000, one-time. That covers the design, a phone-friendly build, enquiry form, WhatsApp button and basic SEO.\n\nDomain and server (hosting) charges are extra. We'll tell you what they cost before you pay for anything.",
+                options: [
+                    { label: "Send me a quote", next: 'lead_name' },
+                    { label: "How long does it take?", next: 'timeline' },
+                    { label: "See your work", next: 'work' }
+                ]
+            },
+            store: {
+                bot: "Online stores start at ₹89,000 on Shopify, WooCommerce or custom code, including payments, shipping and stock setup. Domain, hosting and platform charges are extra.\n\nWant us to look at your project?",
                 options: [
                     { label: "Yes, send me a quote", next: 'lead_name' },
                     { label: "How long does it take?", next: 'timeline' },
@@ -3788,7 +3848,7 @@
                 ]
             },
             pricing: {
-                bot: "Our starting prices:\n• Small projects: ₹49,000\n• Online stores: ₹89,000\n• Custom software: ₹1,49,000\n• SEO and content: ₹25,000 a month\n• Data work: quoted per project\n\nYou'll get an itemised quote before anything starts.",
+                bot: "Our starting prices:\n• Business website: ₹49,000\n• Online stores: ₹89,000\n• Custom software: ₹1,49,000\n• SEO and content: ₹25,000 a month\n• Data work: quoted per project\n\nDomain and server charges are extra. You'll get an itemised quote before anything starts.",
                 options: [
                     { label: "Send me a quote", next: 'lead_name' },
                     { label: "Talk to a person", next: 'human' }
