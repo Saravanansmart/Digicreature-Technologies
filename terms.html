@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Old address: send visitors to the same page on the new one -->
+    <script>
+        if (location.hostname === 'digicreaturetechnologies.moneymindtool.com') {
+            location.replace('https://digicreature.pages.dev' + location.pathname + location.search + location.hash);
+        }
+    </script>
 
     <!-- Primary SEO -->
     <title>Terms of Service | Digicreature Technologies</title>

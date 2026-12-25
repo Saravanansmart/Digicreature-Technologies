@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Old address: send visitors to the same page on the new one -->
+    <script>
+        if (location.hostname === 'digicreaturetechnologies.moneymindtool.com') {
+            location.replace('https://digicreature.pages.dev' + location.pathname + location.search + location.hash);
+        }
+    </script>
 
     <title>Shopify vs WooCommerce for Indian Brands — Which Should You Pick? (2026) | Digicreature Technologies</title>
     <meta name="description" content="An honest 2026 comparison — Shopify vs WooCommerce for Indian D2C brands. GST, payment gateways, hosting, total cost of ownership, and the decision framework we use.">

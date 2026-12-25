@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Old address: send visitors to the same page on the new one -->
+    <script>
+        if (location.hostname === 'digicreaturetechnologies.moneymindtool.com') {
+            location.replace('https://digicreature.pages.dev' + location.pathname + location.search + location.hash);
+        }
+    </script>
 
     <!-- ============ PRIMARY SEO ============ -->
     <title>AI Development Agency | AI Agents, AI SEO &amp; AI Commerce | Digicreature Technologies</title>
@@ -2432,34 +2438,12 @@
             margin-bottom: 1.25rem;
         }
 
-        .footer-socials {
-            display: flex;
-            gap: 0.5rem;
-        }
-
         /* The contact email is a single 34-character token — without this it
            cannot wrap and drags the whole page wider than a 320px phone. */
         .footer-col li,
         .footer-col a,
         .contact-direct a,
         .contact-list li { overflow-wrap: anywhere; }
-
-        .footer-social {
-            width: 38px;
-            height: 38px;
-            display: grid;
-            place-items: center;
-            background: transparent;
-            color: var(--bg);
-            border: var(--border-thin);
-            border-color: var(--bg-block);
-            text-decoration: none;
-            font-family: 'Archivo Black', sans-serif;
-            font-size: 0.85rem;
-            transition: background 0.15s ease, color 0.15s ease;
-        }
-
-        .footer-social:hover { background: var(--bg-block); color: var(--ink); }
 
         .footer-col h4 {
             font-family: 'JetBrains Mono', monospace;
@@ -3493,12 +3477,6 @@
                 <div class="footer-brand">
                     <h3>Digicreature<br>Technologies</h3>
                     <p>Growth-focused websites, e-commerce stores, and SEO campaigns that turn ambition into measurable results.</p>
-                    <div class="footer-socials">
-                        <!-- Replace # with real social URLs -->
-                        <a href="#" class="footer-social" aria-label="LinkedIn">in</a>
-                        <a href="#" class="footer-social" aria-label="Instagram">ig</a>
-                        <a href="#" class="footer-social" aria-label="X / Twitter">x</a>
-                    </div>
                 </div>
                 <div class="footer-col">
                     <h4>// Explore</h4>
