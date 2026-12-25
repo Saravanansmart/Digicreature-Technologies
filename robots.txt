@@ -1,5 +1,5 @@
 # robots.txt for Digicreature Technologies
-# https://digicreaturetechnologies.moneymindtool.com/
+# https://digicreature.pages.dev/
 # Last updated: 2026-08-23
 
 User-agent: *
@@ -29,4 +29,4 @@ User-agent: DotBot
 Disallow: /
 
 # Sitemap location
-Sitemap: https://digicreaturetechnologies.moneymindtool.com/sitemap.xml
+Sitemap: https://digicreature.pages.dev/sitemap.xml
