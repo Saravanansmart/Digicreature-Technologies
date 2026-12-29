@@ -168,7 +168,6 @@
         "contactPoint": [
             {
                 "@type": "ContactPoint",
-                "telephone": "+91-96003-58019",
                 "contactType": "sales",
                 "email": "digicreaturetechnologies@gmail.com",
                 "areaServed": "Worldwide",
@@ -201,7 +200,6 @@
         "name": "Digicreature Technologies",
         "image": "https://digicreature.pages.dev/assets/og-image.png",
         "url": "https://digicreature.pages.dev/",
-        "telephone": "+91-96003-58019",
         "email": "digicreaturetechnologies@gmail.com",
         "priceRange": "$$",
         "currenciesAccepted": "INR, USD, AED, GBP, EUR, AUD, SGD, CAD",
@@ -490,7 +488,7 @@
                 "name": "Where is your team based?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Tamil Nadu, India. We can work with you over calls and WhatsApp wherever you are."
+                    "text": "Tamil Nadu, India. We work with you online, wherever you are."
                 }
             }
         ]
@@ -632,7 +630,6 @@
         /* Between the desktop and mobile nav, the phone number is the last thing
            that fits — drop to the icon so the header stays a single row. */
         @media (max-width: 1100px) {
-            .nav-phone .label-text { display: none; }
         }
 
         .nav-logo span {
@@ -666,29 +663,8 @@
 
         .nav-right { display: flex; align-items: center; gap: 0.6rem; }
 
-        .nav-phone {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            text-decoration: none;
-            color: var(--ink);
-            font-family: 'Space Grotesk', system-ui, sans-serif;
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 0.55rem 0.8rem;
-            border: var(--border-thin);
-            background: var(--paper);
-            transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-        }
 
-        .nav-phone:hover {
-            background: var(--green);
-            color: var(--ink);
-            transform: translate(-2px, -2px);
-            box-shadow: 3px 3px 0 0 var(--ink);
-        }
 
-        .nav-phone .icon { font-size: 0.95rem; }
 
         .nav-cta {
             background: var(--ink);
@@ -2017,50 +1993,10 @@
             z-index: 999;
         }
 
-        .float-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: var(--green);
-            color: var(--paper);
-            border: var(--border-thin);
-            display: grid;
-            place-items: center;
-            text-decoration: none;
-            font-family: 'Archivo Black', sans-serif;
-            font-size: 1.4rem;
-            box-shadow: var(--shadow);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            position: relative;
-        }
 
-        .float-btn.call { background: var(--blue); }
 
-        .float-btn:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 9px 9px 0 0 var(--ink);
-        }
 
-        .float-btn .tip {
-            position: absolute;
-            right: calc(100% + 0.6rem);
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--ink);
-            color: var(--paper);
-            padding: 0.3rem 0.6rem;
-            font-family: 'Space Grotesk', system-ui, sans-serif;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            opacity: 0;
-            pointer-events: none;
-            white-space: nowrap;
-            border: var(--border-thin);
-            transition: opacity 0.15s ease;
-        }
 
-        .float-btn:hover .tip { opacity: 1; }
 
         /* Footer */
         .footer {
@@ -2170,9 +2106,7 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
             .process-grid > :last-child:nth-child(odd),
-            .nav-phone .label-text { display: none; }
             /* The header already has a call button at this width */
-            .float-btn.call { display: none; }
             .nav-toggle { display: grid; }
             .nav-links {
                 display: none;
@@ -2602,7 +2536,7 @@
             <span>Taking on new projects</span>
             <span>Free 30-min discovery call</span>
             <span>Lead tracking setup from ₹3,999</span>
-            <span>WhatsApp us on +91 96003 58019</span>
+            <span>Our team reaches you in one hour</span>
             <span>Websites from ₹10,000</span>
             <span>Taking on new projects</span>
             <span>Free 30-min discovery call</span>
@@ -2625,11 +2559,6 @@
                 <a href="#about">About</a>
             </nav>
             <div class="nav-right">
-                <!-- Replace tel: with real number -->
-                <a href="tel:+919600358019" class="nav-phone" aria-label="Call +91 96003 58019">
-                    <span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></span>
-                    <span class="label-text">+91 96003 58019</span>
-                </a>
                 <a href="#contact" class="nav-cta">Get Quote</a>
                 <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
                     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path class="icon-open" d="M1 4h18M1 10h18M1 16h18"/><path class="icon-close" d="M3 3l14 14M17 3L3 17"/></svg>
@@ -2670,8 +2599,8 @@
                             <a href="#services" class="secondary-button">Explore Our Services</a>
                         </div>
                         <div class="price-hint">
-                            <strong>1 DAY</strong>
-                            <span>We reply within one business day</span>
+                            <strong>1 HOUR</strong>
+                            <span>Our team reaches you to collect your requirements</span>
                         </div>
                         <div class="price-hint">
                             <strong>FROM ₹3,999</strong>
@@ -3021,7 +2950,7 @@
                     <div>
                         <span class="section-eyebrow">FAQ</span>
                         <h2 class="section-title fade-in">Common<br>questions.</h2>
-                        <p class="section-sub fade-in" style="margin-top: 1.5rem;">Still unsure? <a href="https://wa.me/919600358019?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20for%20my%20business." style="font-weight: 700;">WhatsApp us</a> and we'll help.</p>
+                        <p class="section-sub fade-in" style="margin-top: 1.5rem;">Still unsure? <a href="mailto:digicreaturetechnologies@gmail.com" style="font-weight: 700;">Email us</a> and we'll help.</p>
                     </div>
                     <div class="faq-list">
                         <details class="faq-item fade-in">
@@ -3054,7 +2983,7 @@
                         </details>
                         <details class="faq-item fade-in">
                             <summary>Where is your team based?<span class="faq-toggle" aria-hidden="true">+</span></summary>
-                            <div class="faq-body">Tamil Nadu, India. We can work with you over calls and WhatsApp wherever you are.</div>
+                            <div class="faq-body">Tamil Nadu, India. We work with you online, wherever you are.</div>
                         </details>
                     </div>
                 </div>
@@ -3066,7 +2995,7 @@
                 <div class="contact-intro fade-in">
                     <span class="section-eyebrow">Let's talk</span>
                     <h2>Tell us what<br>you need.</h2>
-                    <p>It's a free 30-minute call and there's no obligation. One of us will reply within one business day.</p>
+                    <p>Send the form and our team will reach you within one hour to collect your requirements. It's free and there's no obligation.</p>
                     <ul class="contact-list">
                         <li>
                             <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
@@ -3082,11 +3011,7 @@
                         </li>
                     </ul>
                     <div class="contact-direct">
-                        <span class="label">Prefer to talk directly?</span>
-                        <a href="https://wa.me/919600358019?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20for%20my%20business." target="_blank" rel="noopener">
-                            <span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.7 8.7 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l.5-1.8-2-1-1 1a5 5 0 0 1-2.200-2.200l1-1-1-2z"/></svg></span> WhatsApp +91 96003 58019
-                        </a>
-                        <a href="tel:+919600358019"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></span> Call +91 96003 58019</a>
+                        <span class="label">Prefer email?</span>
                         <a href="mailto:digicreaturetechnologies@gmail.com"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="M3 7l9 6 9-6"/></svg></span> digicreaturetechnologies@<wbr>gmail.com</a>
                     </div>
                 </div>
@@ -3143,14 +3068,6 @@
             <span class="badge" id="chatBadge">1</span>
             <span class="tip">Ask Digi</span>
         </button>
-        <a class="float-btn whatsapp" href="https://wa.me/919600358019?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20for%20my%20business." target="_blank" rel="noopener" aria-label="WhatsApp us">
-            <span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.7 8.7 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l.5-1.8-2-1-1 1a5 5 0 0 1-2.200-2.200l1-1-1-2z"/></svg></span>
-            <span class="tip">WhatsApp</span>
-        </a>
-        <a class="float-btn call" href="tel:+919600358019" aria-label="Call us">
-            <span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></span>
-            <span class="tip">Call us</span>
-        </a>
     </div>
 
     <!-- Chat panel -->
@@ -3204,9 +3121,7 @@
                 <div class="footer-col">
                     <h4>Reach us</h4>
                     <ul>
-                        <li><a href="tel:+919600358019">+91 96003 58019</a></li>
                         <li><a href="mailto:digicreaturetechnologies@gmail.com">digicreaturetechnologies@<wbr>gmail.com</a></li>
-                        <li><a href="https://wa.me/919600358019?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a></li>
                     </ul>
                 </div>
             </div>
@@ -3356,7 +3271,7 @@
                     const done = document.createElement('div');
                     done.className = 'form-done';
                     done.tabIndex = -1;
-                    done.innerHTML = '<h3></h3><p>Your message has reached us. One of us will reply within one business day.</p><p>In a hurry? <a target="_blank" rel="noopener">WhatsApp us</a>.</p>';
+                    done.innerHTML = '<h3></h3><p>Your message has reached us. Our team will reach you within one hour to collect your requirements.</p><p>Forgot something? <a>Email us</a>.</p>';
                     done.querySelector('h3').textContent = 'Thanks, ' + data.get('name').trim() + '.';
                     done.querySelector('a').href = document.querySelector('.contact-direct a').href;
                     form.replaceWith(done);
@@ -3365,7 +3280,7 @@
                 }
                 button.disabled = false;
                 button.textContent = label;
-                status.innerHTML = 'We couldn\'t confirm that your message arrived. Please try again, or <a target="_blank" rel="noopener">WhatsApp us</a> instead. What you typed is still here.';
+                status.innerHTML = 'We couldn\'t confirm that your message arrived. Please try again, or <a>email us</a> instead. What you typed is still here.';
                 status.querySelector('a').href = document.querySelector('.contact-direct a').href;
                 status.hidden = false;
             });
@@ -3499,7 +3414,7 @@
               Anyone).
            3. Replace the placeholder URL below with the new /exec URL.
            ============================================================= */
-        const WA_NUMBER = '919600358019';
+        const CONTACT_EMAIL = 'digicreaturetechnologies@gmail.com';
 
         const chatFlow = {
             start: {
@@ -3607,9 +3522,9 @@
                 ]
             },
             human: {
-                bot: "Of course. WhatsApp is the quickest way to reach us. Or leave your details and one of us will get back to you within one business day.",
+                bot: "Of course. Email us, or leave your details here and our team will reach you within one hour to collect your requirements.",
                 options: [
-                    { label: "Open WhatsApp", action: 'whatsapp' },
+                    { label: "Send an email", action: 'email' },
                     { label: "Share my details", next: 'lead_name' }
                 ]
             },
@@ -3631,16 +3546,15 @@
             },
             submitting: { action: 'submit' },
             done: {
-                bot: "Thanks {name}! Your details are saved, and one of us will reply within one business day. In a hurry?",
+                bot: "Thanks {name}! Your details are saved. Our team will reach you within one hour to collect your requirements.",
                 options: [
-                    { label: "WhatsApp us now", action: 'whatsapp' },
                     { label: "Close chat", action: 'close' }
                 ]
             },
             error: {
-                bot: "Sorry, something went wrong on our side. Please try the contact form below, or WhatsApp us directly.",
+                bot: "Sorry, something went wrong on our side. Please try the contact form below, or email us directly.",
                 options: [
-                    { label: "Open WhatsApp", action: 'whatsapp' },
+                    { label: "Send an email", action: 'email' },
                     { label: "Start over", next: 'start' }
                 ]
             }
@@ -3727,9 +3641,8 @@
             clearOptions();
             appendMessage(opt.label, 'user');
 
-            if (opt.action === 'whatsapp') {
-                const msg = encodeURIComponent("Hi, I'd like to talk about a project for my business.");
-                window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+            if (opt.action === 'email') {
+                location.href = 'mailto:' + CONTACT_EMAIL;
                 // Keep the conversation usable — the options were just cleared and
                 // the text input is disabled on option steps, so re-offer the choices.
                 const step = chatFlow[chat.state];

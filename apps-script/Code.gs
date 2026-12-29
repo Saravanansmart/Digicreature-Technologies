@@ -98,7 +98,7 @@ function notify(payload) {
       replyTo: TEAM_EMAIL,
       name: 'Digicreature Technologies',
       subject: 'We got your enquiry',
-      body: 'Hello,\n\nThanks for getting in touch. Your enquiry has reached us and one of us will reply within one business day.\n\nIf it is urgent, call or WhatsApp us on +91 96003 58019.\n\nDigicreature Technologies'
+      body: 'Hello,\n\nThanks for getting in touch. Your enquiry has reached us. Our team will reach you within one hour to collect your requirements.\n\nIf you have anything to add, just reply to this email.\n\nDigicreature Technologies'
     });
   } catch (err) {
     console.error('Acknowledgement failed: ' + err);
