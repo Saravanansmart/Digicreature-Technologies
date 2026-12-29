@@ -14,12 +14,18 @@
  *   3. Copy the /exec URL and set LEAD_ENDPOINT in index.html to it.
  *   4. Run testAppend() once to create headers and approve the auth scopes.
  *
- * The site posts with mode:'no-cors', so the browser cannot read this
- * response — it is returned for manual testing and future CORS use.
+ * The site reads this response: visitors only see "Thanks" when it says
+ * ok:true, so always return ok:false if the row was not saved.
+ *
+ * EMAILS: notify() tells the team about each lead and acknowledges it to the
+ * customer. If the deployed script has changed since this copy, just add
+ * notify() and TEAM_EMAIL to it, call notify(payload) after appendRow(), and
+ * deploy a new version of the SAME deployment so the /exec URL stays the same.
  */
 
 var SHEET_ID  = '1Xrdgd0gTjNPJYHo_K1h3WN766dGqaxXopXUSE3lz1Go';
 var TAB_NAME  = 'Leads';
+var TEAM_EMAIL = 'digicreaturetechnologies@gmail.com';
 
 // Column order — must stay in sync with buildLead() in index.html.
 var HEADERS = [
@@ -57,7 +63,9 @@ function doPost(e) {
       payload.referrer  || ''
     ]);
 
-    return json({ ok: true, row: sheet.getLastRow() });
+    var row = sheet.getLastRow();
+    notify(payload);
+    return json({ ok: true, row: row });
   } catch (err) {
     // Keep a trace in the Apps Script execution log — the browser can't see this.
     console.error('doPost failed: ' + err);
@@ -65,12 +73,53 @@ function doPost(e) {
   }
 }
 
+/** Emails are a bonus: a failure here must never lose or reject a saved lead. */
+function notify(payload) {
+  if (!underLimit('team', 30)) return;
+  try {
+    MailApp.sendEmail({
+      to: TEAM_EMAIL,
+      subject: 'New enquiry from the website',
+      body: ['name', 'phone', 'email', 'company', 'message', 'source', 'page']
+        .map(function (k) { return k + ': ' + (payload[k] || '-'); }).join('\n')
+    });
+  } catch (err) {
+    console.error('Team email failed: ' + err);
+  }
+
+  // Fixed wording only. Never echo what was typed, or the form could be used
+  // to send someone else a message in our name.
+  var email = String(payload.email || '').trim();
+  if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(email)) return;
+  if (!underLimit('ack:' + email.toLowerCase().slice(0, 200), 1) || !underLimit('ack', 20)) return;
+  try {
+    MailApp.sendEmail({
+      to: email,
+      replyTo: TEAM_EMAIL,
+      name: 'Digicreature Technologies',
+      subject: 'We got your enquiry',
+      body: 'Hello,\n\nThanks for getting in touch. Your enquiry has reached us and one of us will reply within one business day.\n\nIf it is urgent, call or WhatsApp us on +91 96003 58019.\n\nDigicreature Technologies'
+    });
+  } catch (err) {
+    console.error('Acknowledgement failed: ' + err);
+  }
+}
+
+/** Allows max calls per key per hour, so nobody can use the form to flood inboxes. */
+function underLimit(key, max) {
+  var cache = CacheService.getScriptCache();
+  var used = Number(cache.get(key) || 0);
+  if (used >= max) return false;
+  cache.put(key, String(used + 1), 3600);
+  return true;
+}
+
 function doGet() {
   return json({ ok: true, service: 'Digicreature lead intake', tab: TAB_NAME });
 }
 
 /**
- * The site posts with mode:'no-cors', which forces the request body to be sent
+ * The site sends no custom headers, so the request body arrives
  * as text/plain — so read e.postData.contents directly rather than trusting the
  * declared type. Falls back to form-encoded params if posted that way.
  */
