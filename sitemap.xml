@@ -7,14 +7,22 @@
     <!-- Homepage -->
     <url>
         <loc>https://digicreature.pages.dev/</loc>
-        <lastmod>2026-08-23</lastmod>
+        <lastmod>2026-12-30</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.00</priority>
         <image:image>
             <image:loc>https://digicreature.pages.dev/assets/og-image.png</image:loc>
-            <image:title>Digicreature Technologies — SEO, E-commerce &amp; Web Growth Agency</image:title>
-            <image:caption>Growth-focused websites, e-commerce stores, and SEO campaigns for ambitious brands.</image:caption>
+            <image:title>Digicreature Technologies</image:title>
+            <image:caption>Websites, lead tracking and automation for small businesses.</image:caption>
         </image:image>
+    </url>
+
+    <!-- Flagship offer -->
+    <url>
+        <loc>https://digicreature.pages.dev/lead-capture</loc>
+        <lastmod>2026-12-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.95</priority>
     </url>
 
     <!-- Blog hub -->
