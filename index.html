@@ -63,7 +63,6 @@
 
     <!-- ============ TWITTER CARD ============ -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@digicreature">
     <meta name="twitter:creator" content="@digicreature">
     <meta name="twitter:title" content="Websites, Lead Tracking &amp; Automation for Small Businesses | Digicreature">
     <meta name="twitter:description" content="We help small businesses and consultants in India capture enquiries, keep them in one place and follow up on time, with websites, simple CRMs and automation.">
@@ -89,9 +88,7 @@
         "url": "https://digicreature.pages.dev/",
         "logo": {
             "@type": "ImageObject",
-            "url": "https://digicreature.pages.dev/assets/og-image.png",
-            "width": 1200,
-            "height": 630
+            "url": "https://digicreature.pages.dev/assets/apple-touch-icon.png"
         },
         "image": "https://digicreature.pages.dev/assets/og-image.png",
         "description": "We help small businesses and consultants in India capture enquiries, keep them in one place and follow up on time, with websites, simple CRMs and automation.",
@@ -123,43 +120,13 @@
                 "jobTitle": "Co-Founder & Sales Manager"
             }
         ],
-        "employee": [
-            {
-                "@type": "Person",
-                "name": "Saravanan M.",
-                "jobTitle": "Founder & Lead Engineer"
-            },
-            {
-                "@type": "Person",
-                "name": "Benny Jones",
-                "jobTitle": "Co-Founder & Lead Engineer"
-            },
-            {
-                "@type": "Person",
-                "name": "Vijayakumar",
-                "jobTitle": "Co-Founder & Product Manager"
-            },
-            {
-                "@type": "Person",
-                "name": "Ariyamuthu",
-                "jobTitle": "Co-Founder & Delivery Lead"
-            },
-            {
-                "@type": "Person",
-                "name": "Manikandan",
-                "jobTitle": "Co-Founder & Sales Manager"
-            }
-        ],
         "knowsAbout": [
-            "Web development",
-            "E-commerce development",
-            "Shopify development",
-            "WooCommerce development",
-            "Search engine optimization",
-            "Content writing",
-            "Custom software development",
+            "Website development",
+            "Lead management",
             "CRM development",
-            "Data collection and cleanup"
+            "Business automation",
+            "Search engine optimization",
+            "E-commerce development"
         ],
         "contactPoint": [
             {
@@ -177,14 +144,10 @@
         "address": {
             "@type": "PostalAddress",
             "addressCountry": "IN",
-            "addressRegion": "Tamil Nadu"
+            "addressRegion": "Tamil Nadu",
+            "addressLocality": "Chennai"
         },
-        "sameAs": [
-            "https://www.linkedin.com/company/digicreature",
-            "https://www.instagram.com/digicreature",
-            "https://x.com/digicreature"
-        ],
-        "slogan": "Websites and software from people you can actually call."
+        "slogan": "Stop losing enquiries in your WhatsApp."
     }
     </script>
 
@@ -197,26 +160,18 @@
         "image": "https://digicreature.pages.dev/assets/og-image.png",
         "url": "https://digicreature.pages.dev/",
         "email": "digicreaturetechnologies@gmail.com",
-        "priceRange": "$$",
+        "priceRange": "₹999 - ₹1,49,000",
         "currenciesAccepted": "INR, USD, AED, GBP, EUR, AUD, SGD, CAD",
         "paymentAccepted": "Bank transfer, Wire transfer, UPI, Credit card",
         "address": {
             "@type": "PostalAddress",
             "addressCountry": "IN",
-            "addressRegion": "Tamil Nadu"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 11.1271,
-            "longitude": 78.6569
+            "addressRegion": "Tamil Nadu",
+            "addressLocality": "Chennai"
         },
         "areaServed": {
-            "@type": "Place",
-            "name": "Worldwide"
-        },
-        "serviceArea": {
-            "@type": "GeoShape",
-            "name": "Worldwide"
+            "@type": "Country",
+            "name": "India"
         },
         "openingHoursSpecification": [
             {
@@ -340,16 +295,10 @@
         "@id": "https://digicreature.pages.dev/#website",
         "url": "https://digicreature.pages.dev/",
         "name": "Digicreature Technologies",
-        "publisher": { "@id": "https://digicreature.pages.dev/#organization" },
-        "inLanguage": "en",
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://digicreature.pages.dev/?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-        }
+        "publisher": {
+            "@id": "https://digicreature.pages.dev/#organization"
+        },
+        "inLanguage": "en"
     }
     </script>
 
@@ -2524,6 +2473,17 @@
             .price-row { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1.15rem; }
             .price-row:nth-child(2) { border-top: 0; }
         }
+
+        /* Commitments */
+        .trust { background: var(--bg-soft); padding: 5rem 1.5rem; border-bottom: var(--border); }
+        .trust-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+        .trust-list li { border-top: var(--border); padding-top: 1rem; display: flex; flex-direction: column; align-items: flex-start; }
+        .trust-list strong { font-size: 1.2rem; line-height: 1.25; }
+        .trust-list p { margin: 0.5rem 0 1rem; font-weight: 500; color: var(--ink-soft); }
+        .trust-list a { margin-top: auto; font-weight: 700; text-underline-offset: 4px; }
+        .about-more { display: inline-block; margin-top: 1.5rem; font-weight: 700; color: var(--bg-block); text-underline-offset: 4px; }
+        @media (max-width: 980px) { .trust-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .trust { padding: 3.5rem 1rem; } .trust-list { grid-template-columns: minmax(0, 1fr); } }
     </style>
 </head>
 <body>
@@ -2832,7 +2792,7 @@
                         <span class="section-eyebrow">About</span>
                         <h2 class="section-title fade-in">Who<br>we are.</h2>
                         <p class="about-text">
-                            We started Digicreature in 2024 and we're still small on purpose. You deal directly with the people doing the work. We'll tell you when an idea isn't worth the money, when something will take longer than you hoped, and when you don't need us at all.
+                            We started Digicreature in 2024. We're based in Chennai and still small on purpose. You deal directly with the people doing the work. We'll tell you when an idea isn't worth the money, when something will take longer than you hoped, and when you don't need us at all.
                         </p>
                         <div class="about-pills">
                             <span class="about-pill">Small team</span>
@@ -2840,6 +2800,7 @@
                             <span class="about-pill">No handoffs</span>
                             <span class="about-pill">You own everything</span>
                         </div>
+                        <a class="about-more" href="about.html">More about us and our work</a>
                     </div>
                     <div class="about-visual fade-in" aria-hidden="true">
                         <div class="about-visual-num">
@@ -2937,6 +2898,24 @@
                         <p>We test it, put it live, show you how to use it and give you the logins.</p>
                     </article>
                 </div>
+            </div>
+        </section>
+
+        <section class="trust" aria-labelledby="trust-title">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-eyebrow">Before you pay us</span>
+                        <h2 class="section-title" id="trust-title">What you can<br>hold us to.</h2>
+                    </div>
+                    <p class="section-sub">Each of these is written down on this site, so you can check it.</p>
+                </div>
+                <ul class="trust-list">
+                    <li><strong>Price in writing first</strong><p>You see what's included, what isn't and what costs extra before you pay.</p><a href="#pricing">See prices</a></li>
+                    <li><strong>Pay half, then see it work</strong><p>The other half is due before handover, once you've seen it running.</p><a href="refund-policy.html">Read the refund policy</a></li>
+                    <li><strong>You own all of it</strong><p>Code, designs, content and logins are handed over to you.</p><a href="about.html">How we work</a></li>
+                    <li><strong>Your details stay private</strong><p>No ad trackers, no cookies, and we don't sell enquiries.</p><a href="privacy.html">Read the privacy policy</a></li>
+                </ul>
             </div>
         </section>
 
@@ -3105,7 +3084,7 @@
                 <div class="footer-col">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="#about">About</a></li>
+                        <li><a href="about.html">About us</a></li>
                         <li><a href="#contact">Contact</a></li>
                         <li><a href="privacy.html">Privacy Policy</a></li>
                         <li><a href="terms.html">Terms of Service</a></li>
@@ -3123,7 +3102,7 @@
             </div>
             <div class="footer-bottom">
                 <span>© 2027 Digicreature Technologies</span>
-                <span>Made in Tamil Nadu</span>
+                <span>Chennai, Tamil Nadu, India</span>
             </div>
         </div>
     </footer>
